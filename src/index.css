@@ -1,0 +1,82 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  
+  --color-brand: #a855f7;
+  --color-brand-deep: #7e22ce;
+  --color-brand-light: #c084fc;
+  --color-accent: #facc15;
+  --color-bg-dark: #0f0f0f;
+  --color-bg-card: #1a1a1a;
+}
+
+@layer base {
+  body {
+    @apply bg-bg-dark text-white selection:bg-brand selection:text-white overflow-x-hidden;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl relative overflow-hidden;
+  }
+  
+  .neon-border {
+    @apply border border-brand/30 shadow-[0_0_15px_rgba(168,85,247,0.2)];
+  }
+
+  .neon-border-yellow {
+    @apply border border-accent/30 shadow-[0_0_15px_rgba(250,204,21,0.2)];
+  }
+  
+  .neon-text-purple {
+    text-shadow: 0 0 10px rgba(168, 85, 247, 0.5), 0 0 20px rgba(168, 85, 247, 0.3);
+  }
+
+  .neon-text-yellow {
+    text-shadow: 0 0 10px rgba(250, 204, 21, 0.5), 0 0 20px rgba(250, 204, 21, 0.3);
+  }
+  
+  .btn-primary {
+    @apply relative px-8 py-3 bg-brand text-white font-bold rounded-lg overflow-hidden transition-all duration-300 hover:scale-105 active:scale-95 shadow-[0_0_20px_rgba(168,85,247,0.4)] border border-brand-light/50;
+  }
+  
+  .btn-accent {
+    @apply relative px-8 py-3 bg-accent text-black font-bold rounded-lg overflow-hidden transition-all duration-300 hover:scale-105 active:scale-95 shadow-[0_0_20px_rgba(250,204,21,0.4)] border border-accent/50;
+  }
+  
+  .btn-secondary {
+    @apply px-8 py-3 bg-transparent border-2 border-brand text-brand font-bold rounded-lg hover:bg-brand hover:text-white transition-all duration-300 hover:scale-105 active:scale-95;
+  }
+  
+  .section-padding {
+    @apply py-24 px-6 md:px-12 lg:px-24;
+  }
+
+  .cyber-grid {
+    background-image: linear-gradient(rgba(168, 85, 247, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(168, 85, 247, 0.05) 1px, transparent 1px);
+    background-size: 50px 50px;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0f0f0f;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a855f7;
+}

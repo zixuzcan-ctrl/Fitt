@@ -1,0 +1,51 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 0. Global Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Helpers ---
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isVerified() && (
+        request.auth.token.email == 'proplayerf717@gmail.com'
+      );
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidSettings(data) {
+      return data.keys().hasAll(['prices', 'socialLinks', 'branding', 'appearance', 'services', 'gallery']) &&
+             data.keys().size() == 6 &&
+             data.prices is map &&
+             data.socialLinks is map &&
+             data.branding is map &&
+             data.appearance is map &&
+             data.services is list &&
+             data.gallery is list &&
+             data.gallery.size() <= 50;
+    }
+
+    // --- Collections ---
+
+    match /settings/global {
+      allow read: if true;
+      allow write: if isAdmin() && isValidSettings(incoming());
+    }
+  }
+}

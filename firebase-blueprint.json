@@ -1,0 +1,58 @@
+{
+  "entities": {
+    "SiteSettings": {
+      "title": "Site Settings",
+      "description": "Global configuration for the Fittverse website",
+      "type": "object",
+      "properties": {
+        "prices": {
+          "type": "object",
+          "properties": {
+            "basic": { "type": "string" },
+            "pro": { "type": "string" },
+            "elite": { "type": "string" }
+          }
+        },
+        "socialLinks": {
+          "type": "object",
+          "properties": {
+            "instagram": { "type": "string" },
+            "facebook": { "type": "string" },
+            "twitter": { "type": "string" },
+            "youtube": { "type": "string" },
+            "whatsapp": { "type": "string" }
+          }
+        },
+        "branding": {
+          "type": "object",
+          "properties": {
+            "logoText": { "type": "string" },
+            "accentColor": { "type": "string" },
+            "dpUrl": { "type": "string" }
+          }
+        },
+        "appearance": {
+          "type": "object",
+          "properties": {
+            "imageFilter": { "type": "string", "enum": ["none", "grayscale"] }
+          }
+        },
+        "services": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "gallery": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      },
+      "required": ["prices", "socialLinks", "branding", "appearance", "services", "gallery"]
+    }
+  },
+  "firestore": {
+    "settings/global": {
+      "schema": "SiteSettings",
+      "description": "Singleton document containing all site settings"
+    }
+  }
+}
